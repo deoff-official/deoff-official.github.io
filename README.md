@@ -1,6 +1,6 @@
 # DEOFF 출고·CS 대시보드
 
-주소: **https://deoff.linked.co.kr**
+주소: **https://supersekang-cyber.github.io/deoff-dashboard/**
 
 출고/CS 엑셀을 업로드 담당자(`admin`)가 올리면 저장되고, 로그인한 모든 사람의 화면에 실시간으로 반영됩니다.
 
@@ -33,9 +33,6 @@
 Authentication → Users 에서 해당 아이디의 비밀번호를 바꾸거나 계정을 삭제합니다.
 공용 `staff` 계정을 쓰는 경우, 퇴사자가 생기면 `staff` 비밀번호를 바꾸세요.
 
-## 주소 연결 (deoff.linked.co.kr)
-linked.co.kr DNS에 아래 한 줄을 추가하고, 저장소 Settings → Pages 에서 Source를 `main` / `/ (root)`로 저장 → Custom domain `deoff.linked.co.kr` 확인 → **Enforce HTTPS** 체크.
-
-| 종류 | 호스트 | 값 |
-|---|---|---|
-| CNAME | deoff | supersekang-cyber.github.io |
+## 주소
+기본 주소는 https://supersekang-cyber.github.io/deoff-dashboard/ 입니다.
+갖고 있는 도메인(예: fludk.co.kr, drsoft.co.kr)의 하위 주소를 쓰려면 그 도메인 DNS에 `CNAME  deoff → supersekang-cyber.github.io` 를 추가하고, Settings → Pages → Custom domain 에 `deoff.도메인` 을 입력합니다.
