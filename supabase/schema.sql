@@ -75,6 +75,12 @@ create policy state_read on public.app_state for select to authenticated using (
 drop policy if exists state_write on public.app_state;
 create policy state_write on public.app_state for all to authenticated using (public.is_uploader()) with check (public.is_uploader());
 
+-- API 접근 권한 (프로젝트 생성 때 "Grant API access to new tables automatically"를 꺼 두었어도 동작하도록)
+grant usage on schema public to authenticated;
+grant select on public.members to authenticated;
+grant select, insert, update, delete on public.uploads, public.upload_chunks, public.app_state to authenticated;
+grant execute on function public.my_role(), public.is_member(), public.is_uploader() to authenticated;
+
 -- 실시간 반영: 담당자가 올리면 열려 있는 모든 화면이 자동으로 바뀝니다.
 do $$ begin
   alter publication supabase_realtime add table public.app_state;
